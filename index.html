@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Matematik Dünyası 🌟</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -42,19 +42,19 @@
   .container {
     max-width: 900px;
     margin: 0 auto;
-    padding: 20px;
+    padding: 12px 14px;
     position: relative;
     z-index: 1;
   }
 
   header {
     text-align: center;
-    padding: 30px 0 20px;
+    padding: 12px 0 8px;
   }
 
   header h1 {
     font-family: 'Baloo 2', cursive;
-    font-size: 2.8rem;
+    font-size: clamp(1.5rem, 6vw, 2.8rem);
     font-weight: 800;
     background: linear-gradient(135deg, #FF6B6B, #A29BFE, #4ECDC4);
     -webkit-background-clip: text;
@@ -66,8 +66,8 @@
 
   header p {
     color: #636e72;
-    font-size: 1.1rem;
-    margin-top: 8px;
+    font-size: clamp(0.8rem, 3vw, 1.1rem);
+    margin-top: 4px;
     font-weight: 600;
   }
 
@@ -75,26 +75,27 @@
   .op-buttons {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin: 24px 0;
+    gap: 8px;
+    margin: 10px 0;
   }
 
   .op-btn {
-    padding: 16px 8px;
+    padding: 10px 4px;
     border: none;
-    border-radius: 20px;
+    border-radius: 16px;
     font-family: 'Baloo 2', cursive;
-    font-size: 1.1rem;
+    font-size: 0.95rem;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.12);
     position: relative;
     overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .op-btn::after {
@@ -110,8 +111,8 @@
   .op-btn:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 8px 25px rgba(0,0,0,0.18); }
   .op-btn:active { transform: scale(0.97); }
 
-  .op-btn .icon { font-size: 2rem; }
-  .op-btn .label { font-size: 0.9rem; }
+  .op-btn .icon { font-size: 1.5rem; }
+  .op-btn .label { font-size: 0.75rem; }
 
   .op-btn.toplama { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); color: white; }
   .op-btn.cikarma { background: linear-gradient(135deg, #4ECDC4, #45B7AA); color: white; }
@@ -126,10 +127,10 @@
   /* Main card */
   .main-card {
     background: var(--card);
-    border-radius: 28px;
-    padding: 32px;
+    border-radius: 22px;
+    padding: 18px 16px;
     box-shadow: var(--shadow);
-    min-height: 400px;
+    min-height: auto;
   }
 
   /* Score bar */
@@ -137,10 +138,10 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
-    padding: 12px 20px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
     background: #F8F9FA;
-    border-radius: 16px;
+    border-radius: 14px;
   }
 
   .score-item {
@@ -149,13 +150,13 @@
 
   .score-item .val {
     font-family: 'Baloo 2', cursive;
-    font-size: 1.6rem;
+    font-size: 1.3rem;
     font-weight: 800;
     color: var(--text);
   }
 
   .score-item .lbl {
-    font-size: 0.75rem;
+    font-size: 0.65rem;
     color: #888;
     font-weight: 700;
     text-transform: uppercase;
@@ -163,46 +164,46 @@
   }
 
   /* Welcome / Visualization Screen */
-  .welcome-screen { text-align: center; padding: 20px; }
-  .welcome-screen h2 { font-family: 'Baloo 2', cursive; font-size: 1.8rem; color: var(--text); margin-bottom: 16px; }
-  .welcome-screen p { color: #636e72; font-size: 1.05rem; line-height: 1.7; }
+  .welcome-screen { text-align: center; padding: 16px 10px; }
+  .welcome-screen h2 { font-family: 'Baloo 2', cursive; font-size: 1.4rem; color: var(--text); margin-bottom: 10px; }
+  .welcome-screen p { color: #636e72; font-size: 0.95rem; line-height: 1.6; }
 
   /* Division Visualization */
-  .viz-section { margin: 28px 0; }
+  .viz-section { margin: 8px 0; }
   .viz-title {
     font-family: 'Baloo 2', cursive;
-    font-size: 1.4rem;
+    font-size: 1.1rem;
     color: #6C5CE7;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
     text-align: center;
   }
 
   .viz-example {
     background: linear-gradient(135deg, #F0EEFF, #E8F4FD);
-    border-radius: 20px;
-    padding: 24px;
-    margin-bottom: 20px;
+    border-radius: 16px;
+    padding: 14px 12px;
+    margin-bottom: 12px;
   }
 
   .viz-equation {
     font-family: 'Baloo 2', cursive;
-    font-size: 1.6rem;
+    font-size: 1.4rem;
     font-weight: 800;
     color: #6C5CE7;
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 12px;
   }
 
   .items-row {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
     justify-content: center;
-    margin-bottom: 16px;
+    margin-bottom: 10px;
   }
 
   .item-emoji {
-    font-size: 2rem;
+    font-size: 1.6rem;
     transition: all 0.3s;
     animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
@@ -215,18 +216,18 @@
   .groups-container {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
+    gap: 10px;
     justify-content: center;
-    margin-top: 16px;
+    margin-top: 10px;
   }
 
   .group-box {
     background: white;
     border: 3px dashed #A29BFE;
-    border-radius: 16px;
-    padding: 12px 16px;
+    border-radius: 14px;
+    padding: 8px 12px;
     text-align: center;
-    min-width: 80px;
+    min-width: 65px;
     animation: slideIn 0.5s ease both;
   }
 
@@ -253,18 +254,19 @@
     display: flex;
     gap: 10px;
     justify-content: center;
-    margin-top: 20px;
+    margin-top: 14px;
   }
 
   .viz-nav button {
-    padding: 10px 24px;
+    padding: 10px 20px;
     border: none;
     border-radius: 14px;
     font-family: 'Nunito', sans-serif;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 0.9rem;
     cursor: pointer;
     transition: all 0.2s;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .btn-prev {
@@ -286,10 +288,10 @@
 
   .question-display {
     font-family: 'Baloo 2', cursive;
-    font-size: 3.5rem;
+    font-size: clamp(2rem, 10vw, 3.5rem);
     font-weight: 800;
     color: var(--text);
-    margin: 16px 0 24px;
+    margin: 10px 0 16px;
     line-height: 1.2;
     animation: questionPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
   }
@@ -303,23 +305,25 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
-    margin: 16px 0;
+    gap: 10px;
+    margin: 12px 0;
   }
 
   .answer-input {
     font-family: 'Baloo 2', cursive;
-    font-size: 2.5rem;
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
     font-weight: 800;
-    width: 140px;
+    width: 110px;
     text-align: center;
     border: 4px solid #E0D8FF;
-    border-radius: 20px;
-    padding: 12px;
+    border-radius: 18px;
+    padding: 10px;
     outline: none;
     color: var(--text);
     transition: border-color 0.2s;
     background: #FAFAFA;
+    -webkit-appearance: none;
+    appearance: none;
   }
 
   .answer-input:focus { border-color: #A29BFE; background: white; }
@@ -338,17 +342,18 @@
   }
 
   .submit-btn {
-    padding: 14px 32px;
+    padding: 12px 24px;
     background: linear-gradient(135deg, #6C5CE7, #A29BFE);
     color: white;
     border: none;
-    border-radius: 18px;
+    border-radius: 16px;
     font-family: 'Baloo 2', cursive;
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     font-weight: 700;
     cursor: pointer;
     box-shadow: 0 4px 15px rgba(108,92,231,0.35);
     transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    -webkit-tap-highlight-color: transparent;
   }
 
   .submit-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 25px rgba(108,92,231,0.45); }
@@ -362,10 +367,10 @@
 
   .feedback {
     font-family: 'Baloo 2', cursive;
-    font-size: 1.5rem;
+    font-size: 1.3rem;
     font-weight: 700;
-    min-height: 2rem;
-    margin: 12px 0;
+    min-height: 1.8rem;
+    margin: 10px 0;
     transition: all 0.3s;
   }
 
@@ -414,12 +419,12 @@
   /* Choose mode prompt */
   .choose-prompt {
     text-align: center;
-    padding: 60px 20px;
+    padding: 28px 16px;
   }
 
-  .choose-prompt .big-emoji { font-size: 5rem; margin-bottom: 20px; }
-  .choose-prompt h2 { font-family: 'Baloo 2', cursive; font-size: 1.8rem; color: var(--text); margin-bottom: 12px; }
-  .choose-prompt p { color: #888; font-size: 1rem; }
+  .choose-prompt .big-emoji { font-size: 3.5rem; margin-bottom: 14px; }
+  .choose-prompt h2 { font-family: 'Baloo 2', cursive; font-size: 1.4rem; color: var(--text); margin-bottom: 10px; }
+  .choose-prompt p { color: #888; font-size: 0.9rem; }
 
   /* Streak */
   .streak-badge {
@@ -437,12 +442,14 @@
 
   /* Responsive */
   @media (max-width: 480px) {
-    header h1 { font-size: 2rem; }
-    .op-buttons { grid-template-columns: repeat(2, 1fr); }
-    .question-display { font-size: 2.5rem; }
-    .answer-input { font-size: 2rem; width: 110px; }
-    .main-card { padding: 20px 16px; }
+    .op-btn .icon { font-size: 1.3rem; }
+    .op-btn .label { font-size: 0.7rem; }
+    .main-card { padding: 14px 12px; }
+    .viz-example { padding: 12px 10px; }
   }
+
+  /* Prevent zoom on input focus iOS */
+  input[type="number"] { font-size: 1.8rem !important; }
 </style>
 </head>
 <body>
@@ -627,7 +634,7 @@ function buildDivViz(ex, result) {
   for (let g = 0; g < ex.divisor; g++) {
     let gItems = '';
     for (let i = 0; i < result; i++) {
-      gItems += `<span style="font-size:1.5rem;animation-delay:${(g*result+i)*0.06}s;display:inline-block" class="item-emoji">${ex.emoji}</span>`;
+      gItems += `<span style="font-size:1.3rem;animation-delay:${(g*result+i)*0.06}s;display:inline-block" class="item-emoji">${ex.emoji}</span>`;
     }
     groups += `
       <div class="group-box" style="animation-delay:${g*0.15}s">
@@ -654,7 +661,7 @@ function buildGroupsViz(ex) {
   for (let g = 0; g < ex.a; g++) {
     let gItems = '';
     for (let i = 0; i < ex.b; i++) {
-      gItems += `<span style="font-size:1.6rem;animation-delay:${(g*ex.b+i)*0.05}s" class="item-emoji">${ex.emoji}</span>`;
+      gItems += `<span style="font-size:1.4rem;animation-delay:${(g*ex.b+i)*0.05}s" class="item-emoji">${ex.emoji}</span>`;
     }
     groups += `
       <div class="group-box" style="animation-delay:${g*0.12}s">
@@ -684,18 +691,18 @@ function buildToplamViz(ex) {
     <div class="viz-example">
       <div class="viz-equation" style="color:#FF6B6B">${ex.a} + ${ex.b} = ${ex.a+ex.b}</div>
       <p style="text-align:center; color:#636e72; margin-bottom:16px; font-weight:600">${ex.desc}</p>
-      <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; align-items:center">
+      <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; align-items:center">
         <div style="text-align:center">
-          <div class="items-row" style="max-width:150px; justify-content:center">${setA}</div>
-          <div style="font-weight:700; color:#FF6B6B; margin-top:6px">${ex.a} tane</div>
+          <div class="items-row" style="max-width:120px; justify-content:center">${setA}</div>
+          <div style="font-weight:700; color:#FF6B6B; margin-top:4px">${ex.a} tane</div>
         </div>
-        <div style="font-family:'Baloo 2',cursive; font-size:2.5rem; color:#FF6B6B">+</div>
+        <div style="font-family:'Baloo 2',cursive; font-size:1.8rem; color:#FF6B6B">+</div>
         <div style="text-align:center">
-          <div class="items-row" style="max-width:150px; justify-content:center">${setB}</div>
-          <div style="font-weight:700; color:#FF6B6B; margin-top:6px">${ex.b} tane</div>
+          <div class="items-row" style="max-width:120px; justify-content:center">${setB}</div>
+          <div style="font-weight:700; color:#FF6B6B; margin-top:4px">${ex.b} tane</div>
         </div>
-        <div style="font-family:'Baloo 2',cursive; font-size:2.5rem; color:#FF6B6B">=</div>
-        <div style="font-family:'Baloo 2',cursive; font-size:2.5rem; color:#FF6B6B; font-weight:800">${ex.a+ex.b}</div>
+        <div style="font-family:'Baloo 2',cursive; font-size:1.8rem; color:#FF6B6B">=</div>
+        <div style="font-family:'Baloo 2',cursive; font-size:1.8rem; color:#FF6B6B; font-weight:800">${ex.a+ex.b}</div>
       </div>
       <p style="text-align:center; margin-top:16px; font-family:'Baloo 2',cursive; color:#FF6B6B; font-size:1.1rem">
         Toplam <strong>${ex.a+ex.b}</strong> ${ex.emoji}! 🎉
