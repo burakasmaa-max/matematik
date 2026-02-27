@@ -449,7 +449,7 @@
   }
 
   /* Prevent zoom on input focus iOS */
-  input[type="number"] { font-size: 1.8rem !important; }
+  input[type="tel"] { font-size: 1.8rem !important; }
 </style>
 </head>
 <body>
@@ -773,7 +773,9 @@ function nextQuestion() {
       <div class="question-display" id="questionText">${currentQuestion.q}</div>
       <div class="answer-area">
         <input 
-          type="number" 
+          type="tel" 
+          inputmode="numeric"
+          pattern="[0-9]*"
           class="answer-input" 
           id="answerInput" 
           placeholder="?" 
@@ -801,7 +803,7 @@ function checkAnswer() {
   if (answered) return;
 
   const input = document.getElementById('answerInput');
-  const val = parseInt(input.value);
+  const val = parseInt(input.value.replace(/[^0-9\-]/g, ''), 10);
   const feedback = document.getElementById('feedback');
 
   if (input.value === '' || isNaN(val)) {
