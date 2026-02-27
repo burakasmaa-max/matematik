@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matematik Dünyası 🌟</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --toplama: #FF6B6B;
+    --cikarma: #4ECDC4;
+    --carpma: #FFE66D;
+    --bolme: #A29BFE;
+    --bg: #FFF9F0;
+    --card: #FFFFFF;
+    --text: #2D3436;
+    --shadow: 0 8px 32px rgba(0,0,0,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Floating stars background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      radial-gradient(circle at 15% 15%, rgba(162,155,254,0.15) 0%, transparent 50%),
+      radial-gradient(circle at 85% 20%, rgba(255,107,107,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 50% 80%, rgba(78,205,196,0.12) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    position: relative;
+    z-index: 1;
+  }
+
+  header {
+    text-align: center;
+    padding: 30px 0 20px;
+  }
+
+  header h1 {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #FF6B6B, #A29BFE, #4ECDC4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+  }
+
+  header p {
+    color: #636e72;
+    font-size: 1.1rem;
+    margin-top: 8px;
+    font-weight: 600;
+  }
+
+  /* Operation Buttons */
+  .op-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+
+  .op-btn {
+    padding: 16px 8px;
+    border: none;
+    border-radius: 20px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .op-btn::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.3);
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .op-btn:hover::after { opacity: 1; }
+  .op-btn:hover { transform: translateY(-4px) scale(1.04); box-shadow: 0 8px 25px rgba(0,0,0,0.18); }
+  .op-btn:active { transform: scale(0.97); }
+
+  .op-btn .icon { font-size: 2rem; }
+  .op-btn .label { font-size: 0.9rem; }
+
+  .op-btn.toplama { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); color: white; }
+  .op-btn.cikarma { background: linear-gradient(135deg, #4ECDC4, #45B7AA); color: white; }
+  .op-btn.carpma  { background: linear-gradient(135deg, #FDCB6E, #E17055); color: white; }
+  .op-btn.bolme   { background: linear-gradient(135deg, #A29BFE, #6C5CE7); color: white; }
+
+  .op-btn.active {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.8), 0 8px 30px rgba(0,0,0,0.25);
+  }
+
+  /* Main card */
+  .main-card {
+    background: var(--card);
+    border-radius: 28px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+    min-height: 400px;
+  }
+
+  /* Score bar */
+  .score-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 12px 20px;
+    background: #F8F9FA;
+    border-radius: 16px;
+  }
+
+  .score-item {
+    text-align: center;
+  }
+
+  .score-item .val {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--text);
+  }
+
+  .score-item .lbl {
+    font-size: 0.75rem;
+    color: #888;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  /* Welcome / Visualization Screen */
+  .welcome-screen { text-align: center; padding: 20px; }
+  .welcome-screen h2 { font-family: 'Baloo 2', cursive; font-size: 1.8rem; color: var(--text); margin-bottom: 16px; }
+  .welcome-screen p { color: #636e72; font-size: 1.05rem; line-height: 1.7; }
+
+  /* Division Visualization */
+  .viz-section { margin: 28px 0; }
+  .viz-title {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.4rem;
+    color: #6C5CE7;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .viz-example {
+    background: linear-gradient(135deg, #F0EEFF, #E8F4FD);
+    border-radius: 20px;
+    padding: 24px;
+    margin-bottom: 20px;
+  }
+
+  .viz-equation {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #6C5CE7;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  .items-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .item-emoji {
+    font-size: 2rem;
+    transition: all 0.3s;
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0) rotate(-20deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+
+  .groups-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: center;
+    margin-top: 16px;
+  }
+
+  .group-box {
+    background: white;
+    border: 3px dashed #A29BFE;
+    border-radius: 16px;
+    padding: 12px 16px;
+    text-align: center;
+    min-width: 80px;
+    animation: slideIn 0.5s ease both;
+  }
+
+  @keyframes slideIn {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .group-box .group-label {
+    font-size: 0.75rem;
+    color: #A29BFE;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .group-box .group-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+  }
+
+  .viz-nav {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  .viz-nav button {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-prev {
+    background: #F0EEFF;
+    color: #6C5CE7;
+  }
+
+  .btn-next, .btn-start {
+    background: linear-gradient(135deg, #A29BFE, #6C5CE7);
+    color: white;
+    box-shadow: 0 4px 15px rgba(108,92,231,0.3);
+  }
+
+  .btn-prev:hover { background: #E0D8FF; transform: translateX(-2px); }
+  .btn-next:hover, .btn-start:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(108,92,231,0.4); }
+
+  /* Quiz Section */
+  .quiz-section { text-align: center; }
+
+  .question-display {
+    font-family: 'Baloo 2', cursive;
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--text);
+    margin: 16px 0 24px;
+    line-height: 1.2;
+    animation: questionPop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes questionPop {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .answer-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 16px 0;
+  }
+
+  .answer-input {
+    font-family: 'Baloo 2', cursive;
+    font-size: 2.5rem;
+    font-weight: 800;
+    width: 140px;
+    text-align: center;
+    border: 4px solid #E0D8FF;
+    border-radius: 20px;
+    padding: 12px;
+    outline: none;
+    color: var(--text);
+    transition: border-color 0.2s;
+    background: #FAFAFA;
+  }
+
+  .answer-input:focus { border-color: #A29BFE; background: white; }
+  .answer-input.correct { border-color: #00B894; background: #EDFFF8; animation: pulse 0.5s; }
+  .answer-input.wrong { border-color: #FF6B6B; background: #FFF0F0; animation: shake 0.4s; }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-8px); }
+    75% { transform: translateX(8px); }
+  }
+
+  .submit-btn {
+    padding: 14px 32px;
+    background: linear-gradient(135deg, #6C5CE7, #A29BFE);
+    color: white;
+    border: none;
+    border-radius: 18px;
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(108,92,231,0.35);
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .submit-btn:hover { transform: translateY(-3px) scale(1.04); box-shadow: 0 8px 25px rgba(108,92,231,0.45); }
+  .submit-btn:active { transform: scale(0.97); }
+
+  /* Submit button colors per operation */
+  .mode-toplama .submit-btn { background: linear-gradient(135deg, #FF6B6B, #FF8E8E); box-shadow: 0 4px 15px rgba(255,107,107,0.35); }
+  .mode-cikarma .submit-btn { background: linear-gradient(135deg, #4ECDC4, #45B7AA); box-shadow: 0 4px 15px rgba(78,205,196,0.35); }
+  .mode-carpma  .submit-btn { background: linear-gradient(135deg, #FDCB6E, #E17055); box-shadow: 0 4px 15px rgba(225,112,85,0.35); }
+  .mode-bolme   .submit-btn { background: linear-gradient(135deg, #A29BFE, #6C5CE7); box-shadow: 0 4px 15px rgba(108,92,231,0.35); }
+
+  .feedback {
+    font-family: 'Baloo 2', cursive;
+    font-size: 1.5rem;
+    font-weight: 700;
+    min-height: 2rem;
+    margin: 12px 0;
+    transition: all 0.3s;
+  }
+
+  .feedback.correct { color: #00B894; }
+  .feedback.wrong { color: #FF6B6B; }
+
+  /* Progress bar */
+  .progress-bar {
+    background: #F0EEFF;
+    border-radius: 10px;
+    height: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #A29BFE, #6C5CE7);
+    transition: width 0.5s ease;
+  }
+
+  .mode-toplama .progress-fill { background: linear-gradient(90deg, #FF8E8E, #FF6B6B); }
+  .mode-cikarma .progress-fill { background: linear-gradient(90deg, #4ECDC4, #45B7AA); }
+  .mode-carpma  .progress-fill { background: linear-gradient(90deg, #FDCB6E, #E17055); }
+
+  /* Stars animation */
+  .stars-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    animation: starsBurst 1s ease forwards;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  @keyframes starsBurst {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.3); }
+    30% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+    70% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -80%) scale(0.8); }
+  }
+
+  /* Choose mode prompt */
+  .choose-prompt {
+    text-align: center;
+    padding: 60px 20px;
+  }
+
+  .choose-prompt .big-emoji { font-size: 5rem; margin-bottom: 20px; }
+  .choose-prompt h2 { font-family: 'Baloo 2', cursive; font-size: 1.8rem; color: var(--text); margin-bottom: 12px; }
+  .choose-prompt p { color: #888; font-size: 1rem; }
+
+  /* Streak */
+  .streak-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #FDCB6E, #E17055);
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-family: 'Baloo 2', cursive;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    header h1 { font-size: 2rem; }
+    .op-buttons { grid-template-columns: repeat(2, 1fr); }
+    .question-display { font-size: 2.5rem; }
+    .answer-input { font-size: 2rem; width: 110px; }
+    .main-card { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🌟 Matematik Dünyası 🌟</h1>
+    <p>Seç, öğren, pratik yap!</p>
+  </header>
+
+  <div class="op-buttons">
+    <button class="op-btn toplama" onclick="selectMode('toplama')">
+      <span class="icon">➕</span>
+      <span class="label">Toplama</span>
+    </button>
+    <button class="op-btn cikarma" onclick="selectMode('cikarma')">
+      <span class="icon">➖</span>
+      <span class="label">Çıkarma</span>
+    </button>
+    <button class="op-btn carpma" onclick="selectMode('carpma')">
+      <span class="icon">✖️</span>
+      <span class="label">Çarpma</span>
+    </button>
+    <button class="op-btn bolme" onclick="selectMode('bolme')">
+      <span class="icon">➗</span>
+      <span class="label">Bölme</span>
+    </button>
+  </div>
+
+  <div class="main-card" id="mainCard">
+    <div class="choose-prompt">
+      <div class="big-emoji">🧮</div>
+      <h2>Merhaba! Ben Matematik Robotu!</h2>
+      <p>Yukarıdaki butonlardan bir işlem türü seç ve hemen başlayalım! 🚀</p>
+    </div>
+  </div>
+</div>
+
+<script>
+// State
+let currentMode = null;
+let score = 0;
+let total = 0;
+let streak = 0;
+let vizStep = 0;
+let currentQuestion = null;
+let answered = false;
+
+// Config per mode
+const modes = {
+  toplama: {
+    name: 'Toplama',
+    symbol: '+',
+    color: '--toplama',
+    emoji: '➕',
+    generate: () => {
+      const a = rand(1, 20), b = rand(1, 20);
+      return { a, b, q: `${a} + ${b} = ?`, ans: a + b };
+    }
+  },
+  cikarma: {
+    name: 'Çıkarma',
+    symbol: '−',
+    color: '--cikarma',
+    emoji: '➖',
+    generate: () => {
+      const b = rand(1, 15), a = rand(b, 25);
+      return { a, b, q: `${a} − ${b} = ?`, ans: a - b };
+    }
+  },
+  carpma: {
+    name: 'Çarpma',
+    symbol: '×',
+    color: '--carpma',
+    emoji: '✖️',
+    generate: () => {
+      const a = rand(1, 10), b = rand(1, 10);
+      return { a, b, q: `${a} × ${b} = ?`, ans: a * b };
+    }
+  },
+  bolme: {
+    name: 'Bölme',
+    symbol: '÷',
+    color: '--bolme',
+    emoji: '➗',
+    generate: () => {
+      const b = rand(1, 9), a = b * rand(1, 9);
+      return { a, b, q: `${a} ÷ ${b} = ?`, ans: a / b };
+    }
+  }
+};
+
+// Visualization examples for division
+const divVizExamples = [
+  { total: 6, divisor: 2, emoji: '🍎', desc: '6 elmayı 2 arkadaşa eşit paylaşıyoruz.' },
+  { total: 8, divisor: 4, emoji: '🍬', desc: '8 şekeri 4 kişiye eşit dağıtıyoruz.' },
+  { total: 9, divisor: 3, emoji: '⭐', desc: '9 yıldızı 3 gruba bölüyoruz.' },
+  { total: 12, divisor: 3, emoji: '🌸', desc: '12 çiçeği 3 vazoya koyuyoruz.' },
+];
+
+// General visualization examples
+const opVizExamples = {
+  toplama: [
+    { a: 3, b: 4, emoji: '🍓', desc: '3 çilek vardı, 4 tane daha ekledik.' },
+    { a: 5, b: 2, emoji: '🎈', desc: '5 balonumuz vardı, 2 tane daha aldık.' },
+  ],
+  cikarma: [
+    { a: 7, b: 3, emoji: '🍪', desc: '7 kurabiyemiz vardı, 3 tanesini yedik.' },
+    { a: 10, b: 4, emoji: '🌟', desc: '10 yıldızdan 4 tanesini sildik.' },
+  ],
+  carpma: [
+    { a: 3, b: 3, emoji: '🏠', desc: '3 sokakta 3\'er ev var.', isGroups: true },
+    { a: 2, b: 4, emoji: '🐟', desc: '2 akvaryumda 4\'er balık var.', isGroups: true },
+  ],
+  bolme: divVizExamples.map(e => ({...e, isDiv: true})),
+};
+
+function rand(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function selectMode(mode) {
+  currentMode = mode;
+  score = 0; total = 0; streak = 0; vizStep = 0;
+
+  // Update button states
+  document.querySelectorAll('.op-btn').forEach(btn => btn.classList.remove('active'));
+  document.querySelector(`.op-btn.${mode}`).classList.add('active');
+
+  // Update main card class
+  const card = document.getElementById('mainCard');
+  card.className = `main-card mode-${mode}`;
+
+  // Show visualization first
+  showVisualization();
+}
+
+function showVisualization() {
+  const card = document.getElementById('mainCard');
+  const examples = opVizExamples[currentMode];
+  const ex = examples[vizStep % examples.length];
+  const m = modes[currentMode];
+  const totalExamples = examples.length;
+
+  let vizHTML = '';
+
+  if (ex.isDiv) {
+    const result = ex.total / ex.divisor;
+    vizHTML = buildDivViz(ex, result);
+  } else if (ex.isGroups) {
+    // Multiplication: groups
+    vizHTML = buildGroupsViz(ex);
+  } else if (currentMode === 'toplama') {
+    vizHTML = buildToplamViz(ex);
+  } else if (currentMode === 'cikarma') {
+    vizHTML = buildCikarmaViz(ex);
+  }
+
+  card.innerHTML = `
+    <div class="viz-section">
+      <div class="viz-title">${m.emoji} ${m.name} Nedir? Birlikte Bakalım!</div>
+      ${vizHTML}
+      <div style="text-align:center; color:#888; font-size:0.85rem; margin-bottom:12px;">
+        📖 Örnek ${vizStep + 1} / ${totalExamples}
+      </div>
+      <div class="viz-nav">
+        ${vizStep > 0 ? `<button class="viz-nav btn-prev" onclick="changeVizStep(-1)">◀ Önceki</button>` : ''}
+        ${vizStep < totalExamples - 1 
+          ? `<button class="viz-nav btn-next" onclick="changeVizStep(1)">Sonraki ▶</button>` 
+          : `<button class="viz-nav btn-start" onclick="startQuiz()">🚀 Alıştırma Başlasın!</button>`}
+      </div>
+    </div>
+  `;
+}
+
+function buildDivViz(ex, result) {
+  let items = '';
+  for (let i = 0; i < ex.total; i++) {
+    items += `<span class="item-emoji" style="animation-delay:${i*0.05}s">${ex.emoji}</span>`;
+  }
+
+  let groups = '';
+  for (let g = 0; g < ex.divisor; g++) {
+    let gItems = '';
+    for (let i = 0; i < result; i++) {
+      gItems += `<span style="font-size:1.5rem;animation-delay:${(g*result+i)*0.06}s;display:inline-block" class="item-emoji">${ex.emoji}</span>`;
+    }
+    groups += `
+      <div class="group-box" style="animation-delay:${g*0.15}s">
+        <div class="group-label">${g+1}. kişi</div>
+        <div class="group-items">${gItems}</div>
+      </div>`;
+  }
+
+  return `
+    <div class="viz-example">
+      <div class="viz-equation">${ex.total} ÷ ${ex.divisor} = ${result}</div>
+      <p style="text-align:center; color:#636e72; margin-bottom:16px; font-weight:600">${ex.desc}</p>
+      <div class="items-row">${items}</div>
+      <div style="text-align:center; font-size:1.4rem; margin: 12px 0; color:#A29BFE; font-weight:700">↓ Eşit Paylaşım</div>
+      <div class="groups-container">${groups}</div>
+      <p style="text-align:center; margin-top:16px; font-family:'Baloo 2',cursive; color:#6C5CE7; font-size:1.1rem">
+        Her kişiye <strong>${result}</strong> ${ex.emoji} düşüyor! 🎉
+      </p>
+    </div>`;
+}
+
+function buildGroupsViz(ex) {
+  let groups = '';
+  for (let g = 0; g < ex.a; g++) {
+    let gItems = '';
+    for (let i = 0; i < ex.b; i++) {
+      gItems += `<span style="font-size:1.6rem;animation-delay:${(g*ex.b+i)*0.05}s" class="item-emoji">${ex.emoji}</span>`;
+    }
+    groups += `
+      <div class="group-box" style="animation-delay:${g*0.12}s">
+        <div class="group-label">${g+1}. grup</div>
+        <div class="group-items">${gItems}</div>
+      </div>`;
+  }
+
+  const mc = modes.carpma;
+  return `
+    <div class="viz-example">
+      <div class="viz-equation" style="color:#E17055">${ex.a} × ${ex.b} = ${ex.a*ex.b}</div>
+      <p style="text-align:center; color:#636e72; margin-bottom:16px; font-weight:600">${ex.desc}</p>
+      <div class="groups-container">${groups}</div>
+      <p style="text-align:center; margin-top:16px; font-family:'Baloo 2',cursive; color:#E17055; font-size:1.1rem">
+        Toplam <strong>${ex.a * ex.b}</strong> ${ex.emoji} var! 🎉
+      </p>
+    </div>`;
+}
+
+function buildToplamViz(ex) {
+  let setA = '', setB = '';
+  for (let i = 0; i < ex.a; i++) setA += `<span class="item-emoji" style="animation-delay:${i*0.05}s">${ex.emoji}</span>`;
+  for (let i = 0; i < ex.b; i++) setB += `<span class="item-emoji" style="animation-delay:${(ex.a+i)*0.05}s">${ex.emoji}</span>`;
+
+  return `
+    <div class="viz-example">
+      <div class="viz-equation" style="color:#FF6B6B">${ex.a} + ${ex.b} = ${ex.a+ex.b}</div>
+      <p style="text-align:center; color:#636e72; margin-bottom:16px; font-weight:600">${ex.desc}</p>
+      <div style="display:flex; gap:20px; justify-content:center; flex-wrap:wrap; align-items:center">
+        <div style="text-align:center">
+          <div class="items-row" style="max-width:150px; justify-content:center">${setA}</div>
+          <div style="font-weight:700; color:#FF6B6B; margin-top:6px">${ex.a} tane</div>
+        </div>
+        <div style="font-family:'Baloo 2',cursive; font-size:2.5rem; color:#FF6B6B">+</div>
+        <div style="text-align:center">
+          <div class="items-row" style="max-width:150px; justify-content:center">${setB}</div>
+          <div style="font-weight:700; color:#FF6B6B; margin-top:6px">${ex.b} tane</div>
+        </div>
+        <div style="font-family:'Baloo 2',cursive; font-size:2.5rem; color:#FF6B6B">=</div>
+        <div style="font-family:'Baloo 2',cursive; font-size:2.5rem; color:#FF6B6B; font-weight:800">${ex.a+ex.b}</div>
+      </div>
+      <p style="text-align:center; margin-top:16px; font-family:'Baloo 2',cursive; color:#FF6B6B; font-size:1.1rem">
+        Toplam <strong>${ex.a+ex.b}</strong> ${ex.emoji}! 🎉
+      </p>
+    </div>`;
+}
+
+function buildCikarmaViz(ex) {
+  let items = '';
+  for (let i = 0; i < ex.a; i++) {
+    if (i < ex.a - ex.b) {
+      items += `<span class="item-emoji" style="animation-delay:${i*0.05}s">${ex.emoji}</span>`;
+    } else {
+      items += `<span class="item-emoji" style="animation-delay:${i*0.05}s; opacity:0.3; text-decoration:line-through; filter:grayscale(1)">${ex.emoji}</span>`;
+    }
+  }
+
+  return `
+    <div class="viz-example">
+      <div class="viz-equation" style="color:#4ECDC4">${ex.a} − ${ex.b} = ${ex.a-ex.b}</div>
+      <p style="text-align:center; color:#636e72; margin-bottom:16px; font-weight:600">${ex.desc}</p>
+      <div class="items-row">${items}</div>
+      <p style="text-align:center; margin-top:8px; color:#888; font-size:0.9rem">(Soluk olanlar gitti 👋)</p>
+      <p style="text-align:center; margin-top:12px; font-family:'Baloo 2',cursive; color:#4ECDC4; font-size:1.1rem">
+        Geriye <strong>${ex.a-ex.b}</strong> ${ex.emoji} kaldı! 🎉
+      </p>
+    </div>`;
+}
+
+function changeVizStep(dir) {
+  vizStep += dir;
+  showVisualization();
+}
+
+function startQuiz() {
+  score = 0; total = 0; streak = 0;
+  nextQuestion();
+}
+
+function nextQuestion() {
+  const card = document.getElementById('mainCard');
+  const m = modes[currentMode];
+  currentQuestion = m.generate();
+  answered = false;
+
+  const pct = total > 0 ? Math.min(100, Math.round((score/total)*100)) : 0;
+
+  card.innerHTML = `
+    <div class="score-bar">
+      <div class="score-item">
+        <div class="val">⭐ ${score}</div>
+        <div class="lbl">Doğru</div>
+      </div>
+      <div class="score-item">
+        <div class="val">${total}</div>
+        <div class="lbl">Soru</div>
+      </div>
+      <div class="score-item">
+        ${streak >= 3 ? `<div class="streak-badge">🔥 ${streak} seri!</div>` : `<div class="val">🔥 ${streak}</div>`}
+        <div class="lbl">Seri</div>
+      </div>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" style="width:${pct}%"></div>
+    </div>
+    <div class="quiz-section">
+      <div style="color:#888; font-size:0.95rem; font-weight:600">${m.emoji} ${m.name} Sorusu</div>
+      <div class="question-display" id="questionText">${currentQuestion.q}</div>
+      <div class="answer-area">
+        <input 
+          type="number" 
+          class="answer-input" 
+          id="answerInput" 
+          placeholder="?" 
+          autofocus
+          onkeydown="if(event.key==='Enter') checkAnswer()"
+        />
+        <button class="submit-btn" onclick="checkAnswer()">✓ Tamam</button>
+      </div>
+      <div class="feedback" id="feedback"></div>
+      <button onclick="showVisualization()" style="
+        background: none; border: 2px solid #E0D8FF; border-radius: 12px;
+        padding: 8px 18px; color: #A29BFE; font-family: 'Nunito', sans-serif;
+        font-weight: 700; font-size: 0.85rem; cursor: pointer; margin-top: 8px;
+        transition: all 0.2s;
+      " onmouseover="this.style.background='#F0EEFF'" onmouseout="this.style.background='none'">
+        📖 Tekrar Anlatım Gör
+      </button>
+    </div>
+  `;
+
+  setTimeout(() => document.getElementById('answerInput')?.focus(), 100);
+}
+
+function checkAnswer() {
+  if (answered) return;
+
+  const input = document.getElementById('answerInput');
+  const val = parseInt(input.value);
+  const feedback = document.getElementById('feedback');
+
+  if (input.value === '' || isNaN(val)) {
+    input.style.borderColor = '#FDCB6E';
+    feedback.textContent = '✏️ Lütfen bir sayı yaz!';
+    feedback.className = 'feedback';
+    return;
+  }
+
+  answered = true;
+  total++;
+
+  if (val === currentQuestion.ans) {
+    score++;
+    streak++;
+    input.classList.add('correct');
+    
+    const msgs = ['🌟 Süper!', '🎉 Harika!', '✨ Muhteşem!', '🚀 Bravo!', '💫 Mükemmel!'];
+    feedback.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+    feedback.className = 'feedback correct';
+
+    if (streak >= 3) showStars();
+
+    setTimeout(nextQuestion, 1200);
+  } else {
+    streak = 0;
+    input.classList.add('wrong');
+    feedback.innerHTML = `😊 Doğru cevap: <strong>${currentQuestion.ans}</strong> — Tekrar dene!`;
+    feedback.className = 'feedback wrong';
+
+    setTimeout(() => {
+      input.value = '';
+      input.classList.remove('wrong');
+      feedback.textContent = '';
+      answered = false;
+      input.focus();
+    }, 2000);
+  }
+}
+
+function showStars() {
+  const el = document.createElement('div');
+  el.className = 'stars-popup';
+  el.textContent = streak >= 5 ? '🌟🔥🌟' : '⭐🎉⭐';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+</script>
+</body>
+</html>
